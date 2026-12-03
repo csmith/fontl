@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     mkdir -p /notices /mounts/fonts; \
     go tool gocredits -skip-missing . > /notices/CREDITS;
 
-FROM ghcr.io/greboid/dockerbase/nonroot:1.20261022.0
+FROM ghcr.io/greboid/dockerbase/nonroot:1.20261105.0
 COPY --from=build /go/bin/serve /serve
 COPY --from=build /notices /notices
 COPY --from=build --chown=65532:65532 /mounts /
